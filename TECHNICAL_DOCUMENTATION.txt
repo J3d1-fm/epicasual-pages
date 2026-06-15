@@ -1,0 +1,72 @@
+Epicasual Pages Technical Documentation
+Version: 0.1.0
+Date: 2026-06-15
+
+Purpose
+This project is a static GitHub Pages replacement for the Wix-hosted epicasual.com landing page.
+
+Source Snapshot
+The initial implementation was based on the live rendered page at https://www.epicasual.com/ on 2026-06-15.
+The rendered page showed:
+- Brand: EPONYMICAL GAMES LTD
+- Tagline: Making Casual Games Epic
+- Interest form heading: Register your interest now!
+- Contact heading: GET IN TOUCH
+- Phone: +44 7405 286086
+- Email: ceo@epicasual.com
+- Footer: (c)2023 Eponymical Games LTD
+
+Architecture
+- index.html contains the static page structure.
+- styles.css contains responsive layout and visual styling.
+- script.js turns both forms into mailto links addressed to ceo@epicasual.com.
+- assets/ contains local copies of the required Wix media assets.
+- CNAME configures the intended GitHub Pages custom domain as epicasual.com.
+- robots.txt and sitemap.xml provide basic search-engine metadata.
+
+Static Form Behavior
+GitHub Pages cannot process Wix Forms or store submissions by itself.
+The current implementation opens the visitor's email client with a prepared message.
+If database-backed lead capture is required later, add a hosted form backend such as Formspree, Basin, Netlify Forms on a non-GitHub host, or a small serverless endpoint.
+
+GitHub Pages Setup
+Recommended repository: J3d1-fm/epicasual-pages
+Recommended Pages source: main branch, root directory.
+Primary custom domain: epicasual.com
+
+DNS Cutover Plan
+Do not change DNS until the GitHub Pages deployment is green.
+For apex epicasual.com, point A records to GitHub Pages:
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+For www.epicasual.com, point CNAME to:
+J3d1-fm.github.io
+
+Current Wix DNS Observed Before Cutover
+epicasual.com A records:
+185.230.63.107
+185.230.63.171
+185.230.63.186
+www.epicasual.com resolved through Wix CDN.
+Name servers observed:
+ns8.wixdns.net
+ns9.wixdns.net
+
+Rollback
+Rollback before DNS cutover:
+- Keep Wix DNS unchanged.
+- Disable or ignore the GitHub Pages custom domain.
+
+Rollback after DNS cutover:
+- Restore Wix A records for epicasual.com:
+  185.230.63.107
+  185.230.63.171
+  185.230.63.186
+- Restore www.epicasual.com to the previous Wix-managed record if Wix no longer controls it automatically.
+- Wait for DNS propagation.
+
+Known Differences From Wix
+- Wix runtime scripts and Wix Forms were removed.
+- Social icons on the live Wix site linked to default Wix social pages, so this static version renders them visually without outbound links until real social URLs are provided.

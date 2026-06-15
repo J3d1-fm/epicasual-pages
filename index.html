@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eponymical Games LTD | Epicasual</title>
+    <meta
+      name="description"
+      content="Eponymical Games LTD makes casual games epic. Register your interest or get in touch with the team."
+    >
+    <link rel="canonical" href="https://epicasual.com/">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header" aria-label="Eponymical Games LTD">
+      <a class="brand" href="/" aria-label="Eponymical Games LTD home">
+        <img class="brand-mark" src="assets/brand-mark.png" alt="">
+        <span class="brand-name">EPONYMICAL<br>GAMES LTD</span>
+        <span class="brand-tagline">Making Casual Games Epic</span>
+      </a>
+      <div class="header-rule" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-label="Rise of Influencers">
+        <picture>
+          <img class="hero-art" src="assets/hero-art.png" alt="Illustrated game creators working together">
+        </picture>
+        <img class="campaign-logo" src="assets/campaign-logo.png" alt="Rise of Influencers: Blog House Manager">
+      </section>
+
+      <section class="interest-section" aria-labelledby="interest-title">
+        <form class="interest-card mail-form" data-form-type="interest">
+          <h1 id="interest-title">Register your interest now!</h1>
+          <label for="interest-email">Enter your email here *</label>
+          <div class="inline-form">
+            <input id="interest-email" name="email" type="email" autocomplete="email" required>
+            <button type="submit">Sign Up</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="contact-section" aria-labelledby="contact-title">
+        <form class="contact-form mail-form" data-form-type="contact">
+          <h2 id="contact-title">GET IN TOUCH</h2>
+
+          <label for="contact-name">Name *</label>
+          <input id="contact-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+
+          <label for="contact-email">Email *</label>
+          <input id="contact-email" name="email" type="email" placeholder="Your contact email" autocomplete="email" required>
+
+          <label for="contact-topic">Topic</label>
+          <input id="contact-topic" name="topic" type="text" placeholder="Enter topic">
+
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" placeholder="Enter your message" rows="5"></textarea>
+
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-contact">
+        <a href="tel:+447405286086">+44 7405 286086</a>
+        <a href="mailto:ceo@epicasual.com">ceo@epicasual.com</a>
+      </div>
+      <div class="footer-bar">
+        <p>&copy;2023 Eponymical Games LTD</p>
+        <div class="socials" aria-label="Social links pending">
+          <span aria-hidden="true">f</span>
+          <span aria-hidden="true">x</span>
+          <span aria-hidden="true">in</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
